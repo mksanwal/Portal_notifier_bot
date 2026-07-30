@@ -90,6 +90,8 @@ class PlacementPortal:
         # The portal does not push new rows into an already open browser page.
         # Reload on every scheduled poll so the top row reflects current notices.
         await self.page.reload(wait_until="domcontentloaded")
+        await self.page.screenshot(path="debug.png", full_page=True)
+        logger.info("Saved debug screenshot to debug.png")
         senders = self.page.locator(self.settings.notification_row_selector)
         try:
             # The portal is a client-rendered application: rows arrive after the
