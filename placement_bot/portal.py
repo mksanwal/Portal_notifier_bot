@@ -169,7 +169,7 @@ class PlacementPortal:
         data = await response.body()
         if len(data) > self.settings.max_attachment_size_mb * 1024 * 1024:
             logger.warning("Skipped oversized attachment %s", attachment.name)
-            logger.debug("Attachment size: %d bytes", len(data))
+    
             return None
         
         return data
