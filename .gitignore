@@ -1,8 +1,8 @@
 .env
 .venv/
 __pycache__/
-*.py[cod]
 data/
+*.py[cod]
 playwright/.cache/
 .pytest_cache/
 
